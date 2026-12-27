@@ -446,4 +446,60 @@ a:focus-visible {
     flex-direction: column;
     align-items: flex-start;
   }
+
+   /* Case study & About page layout */
+.case-study {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+.case-hero {
+  margin-bottom: 40px;
+}
+
+.case-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.15;
+}
+
+.case-hero p {
+  max-width: 68ch;
+  margin: 0 0 28px;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: #4a5568;
+}
+
+.case-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.case-content h2 {
+  margin: 32px 0 12px;
+  font-size: 1.4rem;
+}
+
+.case-content p {
+  max-width: 68ch;
+  line-height: 1.65;
+}
+
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.case-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
 }
