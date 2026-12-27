@@ -107,6 +107,7 @@ a:focus-visible {
    Header & Navigation
    ========================================================================== */
 .site-header {
+  position: relative;
   padding-block: 2.25rem 1.75rem;
 }
 
@@ -149,7 +150,8 @@ a:focus-visible {
 
 .site-nav a:hover,
 .site-nav a:focus-visible,
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+.site-nav a.active {
   color: var(--color-text);
 }
 
@@ -263,7 +265,7 @@ a:focus-visible {
 }
 
 /* ==========================================================================
-   Case Study Layout
+   Case Study Layout (Original .case-* Structure)
    ========================================================================== */
 .case-hero {
   margin-bottom: 2.75rem;
@@ -338,7 +340,130 @@ a:focus-visible {
   color: var(--color-text-subtle);
 }
 
-/* Bottom Project Sub-Nav (matches Squarespace footer directory) */
+/* ==========================================================================
+   Editorial Case Study Bands (Optional .cs-* Structure)
+   ========================================================================== */
+.cs-main {
+  width: 100%;
+  background-color: var(--color-bg);
+}
+
+.cs-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+.cs-hero-bleed {
+  width: 100%;
+  max-height: 520px;
+  overflow: hidden;
+  background-color: #1b1b1d;
+}
+
+.cs-hero-bleed img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.cs-meta-band {
+  background-color: var(--color-bg);
+  padding-block: 3.5rem 4rem;
+}
+
+.cs-meta-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(180px, 0.7fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.cs-title {
+  margin: 0 0 0.875rem;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cs-lead {
+  margin: 0;
+  max-width: 58ch;
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-text-muted);
+}
+
+.cs-meta-list {
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.cs-meta-list dt {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-subtle);
+}
+
+.cs-meta-list dd {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+}
+
+.cs-frame-band {
+  padding-block: 4.5rem;
+}
+
+.cs-frame-lavender {
+  background-color: #cbc4ce;
+}
+
+.cs-frame-light {
+  background-color: var(--color-surface);
+}
+
+.cs-frame-card {
+  margin: 0;
+  background-color: var(--color-bg);
+  box-shadow: 0 18px 45px rgba(20, 22, 28, 0.14);
+  overflow: hidden;
+}
+
+.cs-frame-card img {
+  width: 100%;
+  height: auto;
+}
+
+.cs-mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.cs-mobile-card {
+  margin: 0;
+  background-color: var(--color-bg);
+  border-radius: 18px;
+  padding: 0.625rem;
+  box-shadow: 0 14px 32px rgba(20, 22, 28, 0.12);
+}
+
+.cs-mobile-card img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* ==========================================================================
+   Bottom Project Sub-Nav & Footer
+   ========================================================================== */
 .project-directory {
   display: flex;
   flex-wrap: wrap;
@@ -364,9 +489,6 @@ a:focus-visible {
   font-weight: 600;
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
 .site-footer {
   border-top: 1px solid var(--color-border);
   padding-block: 2.25rem 3rem;
@@ -404,13 +526,19 @@ a:focus-visible {
     gap: 1rem;
   }
 
-  .case-intro {
+  .case-intro,
+  .cs-meta-grid,
+  .cs-mobile-grid {
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
 
   .case-meta {
     padding-top: 0;
+  }
+
+  .cs-frame-band {
+    padding-block: 2.75rem;
   }
 
   .nav-toggle {
@@ -434,10 +562,6 @@ a:focus-visible {
     z-index: 20;
   }
 
-  .site-header {
-    position: relative;
-  }
-
   .site-nav.is-open {
     display: flex;
   }
@@ -446,193 +570,4 @@ a:focus-visible {
     flex-direction: column;
     align-items: flex-start;
   }
-
-   /* Case study & About page layout */
-.case-study {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 48px 24px 96px;
-}
-
-.case-hero {
-  margin-bottom: 40px;
-}
-
-.case-hero h1 {
-  margin: 0 0 12px;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  line-height: 1.15;
-}
-
-.case-hero p {
-  max-width: 68ch;
-  margin: 0 0 28px;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: #4a5568;
-}
-
-.case-hero img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-
-.case-content h2 {
-  margin: 32px 0 12px;
-  font-size: 1.4rem;
-}
-
-.case-content p {
-  max-width: 68ch;
-  line-height: 1.65;
-}
-
-.case-gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
-  align-items: start;
-}
-
-.case-gallery img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-
-   /* Editorial Case Study Bands */
-.cs-main {
-  width: 100%;
-  background: #ffffff;
-}
-
-.cs-container {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.cs-hero-bleed {
-  width: 100%;
-  max-height: 520px;
-  overflow: hidden;
-  background: #1b1b1d;
-}
-
-.cs-hero-bleed img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-}
-
-.cs-meta-band {
-  background: #ffffff;
-  padding: 56px 0 64px;
-}
-
-.cs-meta-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(180px, 0.7fr);
-  gap: 48px;
-  align-items: start;
-}
-
-.cs-title {
-  margin: 0 0 14px;
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  font-weight: 600;
-  color: #22252a;
-}
-
-.cs-lead {
-  margin: 0;
-  max-width: 58ch;
-  font-size: 1rem;
-  line-height: 1.7;
-  color: #5c636d;
-}
-
-.cs-meta-list {
-  margin: 0;
-  display: grid;
-  gap: 16px;
-}
-
-.cs-meta-list dt {
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: #7c8490;
-}
-
-.cs-meta-list dd {
-  margin: 4px 0 0;
-  font-size: 0.95rem;
-  color: #22252a;
-}
-
-.cs-frame-band {
-  padding: 72px 0;
-}
-
-.cs-frame-lavender {
-  background: #cbc4ce;
-}
-
-.cs-frame-light {
-  background: #f5f5f7;
-}
-
-.cs-frame-card {
-  margin: 0;
-  background: #ffffff;
-  box-shadow: 0 18px 45px rgba(20, 22, 28, 0.14);
-  overflow: hidden;
-}
-
-.cs-frame-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.cs-mobile-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  align-items: start;
-}
-
-.cs-mobile-card {
-  margin: 0;
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 10px;
-  box-shadow: 0 14px 32px rgba(20, 22, 28, 0.12);
-}
-
-.cs-mobile-card img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
-
-@media (max-width: 768px) {
-  .cs-meta-grid,
-  .cs-mobile-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .cs-frame-band {
-    padding: 44px 0;
-  }
-}
 }
