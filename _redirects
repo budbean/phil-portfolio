@@ -1,0 +1,13 @@
+# Cloudflare Pages Redirects
+# Format: [source] [destination] [status_code]
+
+# Old Squarespace About URL (based on screenshot slug /about-1)
+/about-1                /about/                 301
+/about-1/               /about/                 301
+
+# Old Squarespace BMW Dashboard copy URL (if previously linked)
+/my-bmw-dashboard-copy  /my-bmw-dashboard/      301
+/my-bmw-dashboard-copy/ /my-bmw-dashboard/      301
+
+# Example: redirect old /work/* paths if ever needed
+# /work/:splat          /:splat                 301
